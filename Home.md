@@ -14,11 +14,11 @@ As a consequence of this implementation, cumulative progression will always inde
 
 ![](https://github.com/ssloggett/cumulative_progression/blob/master/cProg_rawGraph.png)
 
-However, these individuated cumulative progression plots can be difficult to interpret, and it is often easier to reason in terms of pairwise differences between conditions, where deviation from zero represents facilitated, or inhibited progress through the sentence in one condition relative to another. For example, the figure below represents the difference between the matrix subject conditions from the graph above, indicating that, for ungrammatical sentences with a speech verb, a "+match" matrix subject facilitated progress relative to a "-match" matrix subject.
+However, these individuated cumulative progression plots can be difficult to interpret, and it is often easier to reason in terms of pairwise differences between conditions, where deviation from zero represents facilitated, or inhibited progress through the sentence in one condition relative to another. For example, the figure below represents the difference between the matrix subject conditions from the graph above, indicating that, for ungrammatical sentences, a "+match" matrix subject facilitated progress relative to a "-match" matrix subject.
 
 ![](https://github.com/ssloggett/cumulative_progression/blob/master/cProg_differenceGraph.png)
 
-The analysis stream developed in the project makes extensive use of this kind of difference logic, essentially testing for any deviation from zero for any pairwise contrast of interest.
+The analysis stream developed in this project makes extensive use of this kind of difference logic, essentially testing for any deviation from zero for any pairwise contrast of interest.
 
 ## The Cluster Mass Permutation Test
 To test for significant differences between conditions in cumulative progression data, we implemented the cluster mass permutation test (Maris & Oostenvelt 2007) in R. The algorithm proceeds by, for each contrast (pairwise comparison) of interest:
@@ -34,5 +34,20 @@ To test for significant differences between conditions in cumulative progression
         c. Calculate a new derived test statistic for the permuted cluster data
         d. Add the new statistic to the bootstrap sample and repeat
     7. Comparing the observed cluster statistics against this null hypothesis distribution to assess significance
+
+In the implementation provided here, there are individual functions corresponding to steps (1)-(6), though steps (4) and (5) are collapsed into a single function. In addition, there is a single, wrapper-function (progressionAnalysis(...)) which executes each piece of the algorithm and returns a summary of the results, the bootstrapped test statistic distributions, and a list of plots. The remainder of this page details each of the component functions, the arguments they take, and the output they produce. For a theoretical understanding of the cluster mass permutation test and its statistical properties, see Maris and Oostenvelt (2007).
+
+### progressionAnalysis(...)
+This is a wrapper function which executes all of the component pieces of the cumulative progression algorithm. It takes 
+
+    1. raw.data: the cumulative progression data to be analyzed
+    2. contrasts: a list of named contrasts specifying the desired pairwise comparisons (see Defining Contrasts for details)
+    3. condCol: the name of the column in the data containing the pairwise comparison labels (defaults to 'cond')
+    4. group: the grouping factor to be collapsed across for analysis (defaults to 'subj')
+    5. makePlots: binary value indicating whether plots should be generated for each contrast (defaults to'T')
+    6. cutoff: the alpha cutoff used in defining clusters (defaults to .9)
+    7. minCluster: the minimum cluster size for which a p-value should be computed (defaults to 50ms)
+    8. B: the number of derived test statistics to be bootstrap sampled for each contrast (defaults to 1000 samples)
+
 
 ## Using the scripts
