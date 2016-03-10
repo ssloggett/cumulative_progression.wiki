@@ -14,7 +14,7 @@ As a consequence of this implementation, cumulative progression will always inde
 
 ![](https://github.com/ssloggett/cumulative_progression/blob/master/cProg_rawGraph.png)
 
-However, these individuated cumulative progression plots can be difficult to interpret, and it is often easier to reason in terms of pairwise differences between conditions, where deviation from zero represents facilitated, or inhibited progress through the sentence in one condition relative to another. For example, the figure below represents the difference between the matrix subject conditions, indicating that, for ungrammatical sentences with a speech verb, a "+match" matrix subject facilitated progress relative to a "-match" matrix subject.
+However, these individuated cumulative progression plots can be difficult to interpret, and it is often easier to reason in terms of pairwise differences between conditions, where deviation from zero represents facilitated, or inhibited progress through the sentence in one condition relative to another. For example, the figure below represents the difference between the matrix subject conditions from the graph above, indicating that, for ungrammatical sentences with a speech verb, a "+match" matrix subject facilitated progress relative to a "-match" matrix subject.
 
 ![](https://github.com/ssloggett/cumulative_progression/blob/master/cProg_differenceGraph.png)
 
