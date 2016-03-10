@@ -21,5 +21,18 @@ However, these individuated cumulative progression plots can be difficult to int
 The analysis stream developed in the project makes extensive use of this kind of difference logic, essentially testing for any deviation from zero for any pairwise contrast of interest.
 
 ## The Cluster Mass Permutation Test
+To test for significant differences between conditions in cumulative progression data, we implemented the cluster mass permutation test (Maris & Oostenvelt 2007) in R. The algorithm proceeds by, for each contrast (pairwise comparison) of interest:
+
+    1. Averaging the data by some grouping factor (e.g. subjects or items), time point, and condition
+    2. Performing a two-tailed, paired t-test for the contrast at each time point
+    3. Identifying contiguous t-values which pass an alpha-threshold as a "cluster"
+    4. Deriving a new test statistic for the cluster by taking the sum of the t-values in the cluster
+    5. Identifying the largest cluster (largest derived test statistic) for the contrast
+    6. Bootstrap sampling a distribution of derived test statistics under the null hypothesis:
+        a. Take the the data in the largest cluster
+        b. Permute the condition labels 
+        c. Calculate a new derived test statistic for the permuted cluster data
+        d. Add the new statistic to the bootstrap sample and repeat
+    7. Comparing the observed cluster statistics against this null hypothesis distribution to assess significance
 
 ## Using the scripts
