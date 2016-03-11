@@ -10,15 +10,15 @@ Cumulative progression is defined as the maximum number of characters to the rig
     3. At 10ms increments, find the position of the current fixation (currentFix)
     4. If currentFix-firstFix > cProg: cProg = currentFix-firstFix
   
-As a consequence of this implementation, cumulative progression will always index the _maxiumum rightward distance_ traveled from the critical region. The end result is a fairly smooth progression curve as reader incrementally travels rightwards in the sentence, as in the sample plot below. 
+As a consequence of this implementation, cumulative progression will always index the _maxiumum rightward distance_ traveled from the critical region. The end result is a fairly smooth progression curve as a reader incrementally travels rightwards in the sentence, as in the sample plot below. 
 
 ![](https://github.com/ssloggett/cumulative_progression/blob/master/cProg_rawGraph.png)
 
-However, these individuated cumulative progression plots can be difficult to interpret, and it is often easier to reason in terms of pairwise differences between conditions, where deviation from zero represents facilitated, or inhibited progress through the sentence in one condition relative to another. For example, the figure below represents the difference between the matrix subject conditions from the graph above, indicating that, for ungrammatical sentences, a "+match" matrix subject facilitated progress relative to a "-match" matrix subject.
+However, these individuated cumulative progression plots can be difficult to interpret, and it is often easier to reason in terms of pairwise differences between conditions, where deviation from zero represents facilitated/inhibited progress through the sentence in one condition relative to another. For example, the figure below represents the difference between the _matrix subject_ conditions in the graph above, indicating that, for ungrammatical sentences, a "+match" matrix subject facilitates progress relative to a "-match" matrix subject.
 
 ![](https://github.com/ssloggett/cumulative_progression/blob/master/cProg_differenceGraph.png)
 
-The analysis stream developed in this project makes extensive use of this kind of difference logic, essentially testing for any deviation from zero for any pairwise contrast of interest.
+The analysis stream developed in this project makes extensive use of this kind of difference logic, essentially testing for deviation from zero for any pairwise contrast of interest.
 
 ## The Cluster Mass Permutation Test
 To test for significant differences between conditions in cumulative progression data, we implemented the cluster mass permutation test (Maris & Oostenvelt 2007) in R. The algorithm proceeds by, for each contrast (pairwise comparison) of interest:
