@@ -73,14 +73,14 @@ To provide a concrete example, assume we're interested in the analyzing the cumu
 Furthermore, assume that the cumulative progression data has been factor-coded, such that the data structure looks like the following:
 
     | subj | item | cond | time | value | gram | match |
-    | 1    | 1    | a    | 630  | 33    |+gram |+match |
-    | 1    | 1    | a    | 330  | 20    |+gram |+match |
-    | 1    | 2    | b    | 240  | 11    |+gram |+match |
-    | 1    | 2    | b    | 560  | 23    |+gram |+match |
-    | 1    | 3    | c    | 400  | 18    |+gram |+match |
-    | 1    | 3    | c    | 310  | 14    |+gram |+match |
-    | 1    | 4    | d    | 250  | 13    |+gram |+match |
-    | 1    | 4    | d    | 210  | 12    |+gram |+match |
+    | 1    | 1    | 1    | 630  | 33    |+gram |+match |
+    | 1    | 1    | 1    | 330  | 20    |+gram |+match |
+    | 1    | 2    | 2    | 240  | 11    |+gram |+match |
+    | 1    | 2    | 2    | 560  | 23    |+gram |+match |
+    | 1    | 3    | 3    | 400  | 18    |+gram |+match |
+    | 1    | 3    | 3    | 310  | 14    |+gram |+match |
+    | 1    | 4    | 4    | 250  | 13    |+gram |+match |
+    | 1    | 4    | 4    | 210  | 12    |+gram |+match |
 
 We might define contrasts, and test the main effects as follows:
 
