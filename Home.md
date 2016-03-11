@@ -5,9 +5,9 @@ The goal of this project is to design a general analysis stream for cumulative p
 ## Cumulative Progression Data
 Cumulative progression is defined as the maximum number of characters to the right of some critical region a reader has fixated as a function of time. The measure is calculated by, for each trial:  
 
-    1. Find the character position of the first fixation on the critical region (firstFix)
+    1. Find the position of the first fixation on the critical region (firstFix)
     2. Set the cumulative progression index to zero (cProg)
-    3. At 10ms increments, find the character position of the current fixation (currentFix)
+    3. At 10ms increments, find the position of the current fixation (currentFix)
     4. If currentFix-firstFix > cProg: cProg = currentFix-firstFix
   
 As a consequence of this implementation, cumulative progression will always index the _maxiumum rightward distance_ traveled from the critical region. The end result is a fairly smooth progression curve as reader incrementally travels rightwards in the sentence, as in the sample plot below. 
