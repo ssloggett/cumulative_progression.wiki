@@ -60,4 +60,53 @@ Finally, the _B_ argument controls how many bootstrap samples are generated for 
 #### Output:
 This function returns a list with three elements: (1) a summary of the observed clusters, their associated derived test statistics, and the p-value as determined by a comparison with the bootstrap distribution of derived test statistics for the largest cluster in the contrast; (2) a data frame containing the bootstrap sampled distributions for each contrast; (3) a list containing the plots associated with each contrast. In these plots, the greyed portion represents the largest observed cluster, **but does not indicate significance**.
 
-## Using the script
+### Defining Contrasts
+The primary work on the user-end of this algorithm lies in defining the list of pairwise contrasts fed to the progressionAnalysis function. Contrasts should be a list of named pair-wise comparisons, and can be recursively defined. This means that the first few contrasts *must* refer to labels which already exist in a single column within the cumulative progression data frame, but subsequent, higher-order contrasts may refer to previously defined contrasts. 
+
+To provide a concrete example, assume we're interested in the analyzing the cumulative progression data for a 2x2 experimental design and want to assess both main effects and the contrast. A sample design is given in the full cross below:
+
+    1. [+Gram, +Match] John said that Steven embarrassed himself.
+    2. [+Gram, -Match] Sue said that Steven embarrassed himself.
+    3. [-Gram, +Match] John said that Mary embarrassed himself.
+    4. [-Gram, -Match] Sue said that Mary embarrassed himself.
+
+Furthermore, assume that the cumulative progression data has been factor-coded, such that the data structure looks like the following:
+
+    | subj | item | cond | time | value | gram | match |
+    | 1    | 1    | a    | 630  | 33    |+gram |+match |
+    | 1    | 1    | a    | 330  | 20    |+gram |+match |
+    | 1    | 2    | b    | 240  | 11    |+gram |+match |
+    | 1    | 2    | b    | 560  | 23    |+gram |+match |
+    | 1    | 3    | c    | 400  | 18    |+gram |+match |
+    | 1    | 3    | c    | 310  | 14    |+gram |+match |
+    | 1    | 4    | d    | 250  | 13    |+gram |+match |
+    | 1    | 4    | d    | 210  | 12    |+gram |+match |
+
+We might define contrasts, and test the main effects as follows:
+
+    `gram.contrast = list('Grammaticality' = c('+gram', '-gram'))
+    match.contrast = list('Matrix Match' = c('+match', '-match')
+
+    subj.gram = progressionAnalysis(data, gram.contrast, condCol = 'gram')
+    subj.match = progressionAnalysis(data, match.contrast, condCol = 'match')`
+
+In these contrasts, we test for effects by subtracting the second element of the contrast from the first. Thus, we get an effect of grammaticality which represents [grammatical-ungrammatical] (facilitation for grammatical sentences), and a main effect of match represented as [match-mismatch] (facilitation for match sentences). Note that these contrasts must be separately defined and tested, as the necessary condition labels (+/-gram; +/-match, respectively) are contained in different columns in the data set. Moreover, the necessary column names must be specified in the _condCol_ argument. We can then test for an interaction using the contrast coding below:
+
+    `interaction.contrasts = list('+gram' = c(1,2),
+                                  '-gram' = c(3,4),
+                                  'interaction' = c('+gram','-gram'))
+    
+    subj.interaction = progressionAnalysis(data, interaction.contrasts)`
+
+This interaction contrast will indicate whether the effect of _match_ is greater on grammatical sentences than ungrammatical sentences, seen in the difference of differences in the _interaction_ term in the list. Note that this interaction term must be defined *after* the basic contrasts of which it is composed. Finally, this interaction term could be differently defined within the same contrast to check that it remains constant, regardless of how the individual pairwise comparisons are computed:
+
+    `interaction.contrasts = list('+gram' = c(1,2),
+                                  '-gram' = c(3,4),
+                                  'interaction1' = c('+gram','-gram'),
+                                  '+match' = c(1,3),
+                                  '-match' = c(2,4),
+                                  'interaction2' = c('+match', '-match'))
+    
+    subj.interaction = progressionAnalysis(data, interaction.contrasts)`
+
+While the individual pairwise comparisons in this contrast may look different (testing different aspects of the interaction), the final interaction terms should result in identical results. That is, the derived test statistics for _interaction1_ and _interaction2_ should be identical, and the p-values should be analogous (though subject to minor fluctuation due to noise in the different bootstrap samples). For a concrete implementation of this kind of analysis, see the [sample analysis provided here](https://github.com/ssloggett/cumulative_progression/blob/master/cProgAnalysis.R).
