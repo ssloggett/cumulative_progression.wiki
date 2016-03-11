@@ -84,29 +84,29 @@ Furthermore, assume that the cumulative progression data has been factor-coded, 
 
 We might define contrasts, and test the main effects as follows:
 
-    `gram.contrast = list('Grammaticality' = c('+gram', '-gram'))
+    gram.contrast = list('Grammaticality' = c('+gram', '-gram'))
     match.contrast = list('Matrix Match' = c('+match', '-match')
 
     subj.gram = progressionAnalysis(data, gram.contrast, condCol = 'gram')
-    subj.match = progressionAnalysis(data, match.contrast, condCol = 'match')`
+    subj.match = progressionAnalysis(data, match.contrast, condCol = 'match')
 
 In these contrasts, we test for effects by subtracting the second element of the contrast from the first. Thus, we get an effect of grammaticality which represents [grammatical-ungrammatical] (facilitation for grammatical sentences), and a main effect of match represented as [match-mismatch] (facilitation for match sentences). Note that these contrasts must be separately defined and tested, as the necessary condition labels (+/-gram; +/-match, respectively) are contained in different columns in the data set. Moreover, the necessary column names must be specified in the _condCol_ argument. We can then test for an interaction using the contrast coding below:
 
-    `interaction.contrasts = list('+gram' = c(1,2),
+    interaction.contrasts = list('+gram' = c(1,2),
                                   '-gram' = c(3,4),
                                   'interaction' = c('+gram','-gram'))
     
-    subj.interaction = progressionAnalysis(data, interaction.contrasts)`
+    subj.interaction = progressionAnalysis(data, interaction.contrasts)
 
 This interaction contrast will indicate whether the effect of _match_ is greater on grammatical sentences than ungrammatical sentences, seen in the difference of differences in the _interaction_ term in the list. Note that this interaction term must be defined *after* the basic contrasts of which it is composed. Finally, this interaction term could be differently defined within the same contrast to check that it remains constant, regardless of how the individual pairwise comparisons are computed:
 
-    `interaction.contrasts = list('+gram' = c(1,2),
+    interaction.contrasts = list('+gram' = c(1,2),
                                   '-gram' = c(3,4),
                                   'interaction1' = c('+gram','-gram'),
                                   '+match' = c(1,3),
                                   '-match' = c(2,4),
                                   'interaction2' = c('+match', '-match'))
     
-    subj.interaction = progressionAnalysis(data, interaction.contrasts)`
+    subj.interaction = progressionAnalysis(data, interaction.contrasts)
 
 While the individual pairwise comparisons in this contrast may look different (testing different aspects of the interaction), the final interaction terms should result in identical results. That is, the derived test statistics for _interaction1_ and _interaction2_ should be identical, and the p-values should be analogous (though subject to minor fluctuation due to noise in the different bootstrap samples). For a concrete implementation of this kind of analysis, see the [sample analysis provided here](https://github.com/ssloggett/cumulative_progression/blob/master/cProgAnalysis.R).
