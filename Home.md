@@ -38,7 +38,7 @@ To test for significant differences between conditions in cumulative progression
 The file clusterMass.R implements this algorithm, with individual functions corresponding to steps (1)-(6), (though steps (4) and (5) are collapsed into a single function). For practical purposes, there is also a single function (progressionAnalysis(...)) which executes each piece of the algorithm and returns a summary of the cluster analyses, the bootstrapped test statistic distributions, and a list of plots. For details on the individual functions contained in clusterMass.R, see [this page](https://github.com/ssloggett/cumulative_progression/wiki/clusterMass.R). For a theoretical understanding of the cluster mass permutation test and its statistical properties, see Maris and Oostenvelt (2007). The remainder of this section is devoted to a walkthrough of the wrapper-function which executes the cluster mass algorithm.
 
 ### progressionAnalysis(...)
-This is a wrapper function which executes all of the component pieces of the cumulative progression algorithm.
+This is a wrapper function which executes all of the component pieces of the cluster mass permutation test for cumulative progression data.
 #### Arguments:
     1. raw.data: a cumulative progression data frame to be analyzed  
     2. contrasts: a list of named contrasts specifying the desired pairwise comparisons
