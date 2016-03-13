@@ -109,9 +109,15 @@ This interaction contrast will indicate whether the effect of _match_ is greater
     
     subj.interaction = progressionAnalysis(data, interaction.contrasts)
 
-While the two interaction terms may be defined on the basis of different initial main effects (_gram_ vs. _match_), the final result should be identical for the two terms. That is, the derived test statistics for _interaction1_ and _interaction2_ should be identical, and the p-values should be analogous (though subject to minor fluctuation due to noise in the different bootstrap samples).
+While the two interaction terms may be defined on the basis of different initial main effects (_gram_ vs. _match_), the final result should be identical for the two terms. That is, the derived test statistics for _interaction1_ and _interaction2_ should be identical, and the p-values should be analogous (though subject to minor fluctuation due to noise in the different bootstrap samples). This interaction analysis is implemented in the [cProgAnalysis.R](https://github.com/ssloggett/cumulative_progression/blob/master/cProgAnalysis.R) script, and the output of the progressionAnalysis function is given below.
 
 ![](https://github.com/ssloggett/cumulative_progression/blob/master/cProg_sampleAnalysis.png)
+
+Inspecting the graphs, we see a small, punctuated effect of _match_ on grammatical sentences, corresponding to inhibited progress through the sentence when the matrix subject matched the gender of the embedded reflexive. The influence of _match_ was substantially different for ungrammatical sentences, where the effect occurs in the opposite direction, over a longer, and later, time period. This indicates that, for  ungrammatical sentences, a gender-matched subject facilitated reading progression at some delay after encountering the reflexive pronoun.
+
+Looking at a different main effect, we see largely similar effects of grammaticality on +_match_ and -_match_ sentences. In both sentence types, grammatical reflexives facilitated progression until ~2000ms. However, after this point, facilitation drops rapidly for +_match_sentences, while it declines much more slowly for -_match_sentences. Overall, this likely indicates that ungrammatical reflexives inhibit progression, but do so for longer when the matrix subject also mismatches the gender of the reflexive.
+
+Finally, comparing the two ways of calculating the interaction term, we see exactly the same effect: a large decrease in relative character progression beginning ~2000ms after the first fixation on the reflexive. This indicates that the manipulation of _match_ had a much smaller effect on grammatical sentences than on ungrammatical sentences in this time window (or, conversely, that the effect of grammaticality was much smaller for +_match_ sentences than for -_match_ sentences). 
 
     | Contrast     | Start | End  | Test Statistic | p-value |
     ----------------------------------------------------------
