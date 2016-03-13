@@ -53,7 +53,7 @@ The cluster mass algorithm is implemented in the file clusterMass.R, with indivi
 ### progressionAnalysis(...)
 This is a wrapper function which executes all of the component pieces of the cluster mass permutation test for cumulative progression data.
 #### Arguments:
-    raw.data:
+    *raw.data:*
         a cumulative progression data frame to be analyzed  
     contrasts:
         a list of named contrasts specifying the desired pairwise comparisons
