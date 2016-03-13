@@ -53,27 +53,14 @@ The cluster mass algorithm is implemented in the file clusterMass.R, with indivi
 ### progressionAnalysis(...)
 This is a wrapper function which executes all of the component pieces of the cluster mass permutation test for cumulative progression data.
 #### Arguments:
-    **raw.data:**
-        a cumulative progression data frame to be analyzed  
-    contrasts:
-        a list of named contrasts specifying the desired pairwise comparisons
-    condCol: 
-        the name of the column in the data containing the pairwise comparison labels
-        (defaults to 'cond')  
-    group:
-        the grouping factor to be collapsed across for analysis
-        (defaults to 'subj')  
-    makePlots: 
-        binary value indicating whether plots should be generated for each contrast
-        (defaults to'T')  
-    cutoff:
-        the alpha cutoff used in defining clusters (defaults to .9)  
-    minCluster:
-        the minimum cluster size for which a p-value should be computed
-        (defaults to 50ms)  
-    B:
-        the number of derived test statistics to be bootstrap sampled for each contrast 
-        (defaults to 1000 samples)  
+    raw.data:    a cumulative progression data frame to be analyzed  
+    contrasts:   a list of named contrasts specifying the desired pairwise comparisons
+    condCol:     the name of the column in the data containing the pairwise comparison labels (defaults to 'cond')
+    group:       the grouping factor to be collapsed across for analysis (defaults to 'subj')  
+    makePlots:   binary value indicating whether plots should be generated for each contrast (defaults to'T')  
+    cutoff:      the alpha cutoff used in defining clusters (defaults to .9)  
+    minCluster:  the minimum cluster size for which a p-value should be computed (defaults to 50ms)  
+    B:           the number of derived test statistics to be bootstrap sampled for each contrast (defaults to 1000 samples)  
 
 Contrast coding is an issue dealt with below in the _Defining Contrasts_ section, but some of the remaining arguments bear further explanation. The arguments _condCol_ and _group_ both reference column labels in the cumulative progression data frame. The _condCol_ argument should indicate the column corresponding to the condition labels used in your initial set of contrasts. Likewise, the _group_ argument should indicate which column contains the grouping factor over which you wish to collapse the data (usually, subjects or items).
 
