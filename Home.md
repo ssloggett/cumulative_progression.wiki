@@ -31,24 +31,22 @@ To test for significant differences between conditions in cumulative progression
     3. Identifying contiguous t-values which pass an alpha-threshold as a "cluster"
     
     4. Deriving a new test statistic for the cluster by taking the sum of the t-values
-       in the cluster
+       in the cluster, and identifying the largest cluster (largest derived test 
+       statistic) for the contrast.
     
-    5. Identifying the largest cluster (largest derived test statistic) for the
-       contrast
-    
-    6. Bootstrap sampling a distribution of derived test statistics under the null
+    5. Bootstrap sampling a distribution of derived test statistics under the null
        hypothesis:
         a. Take the the data in the largest cluster
         b. Permute the condition labels
         c. Calculate a new derived test statistic for the permuted cluster data
         d. Add the new statistic to the bootstrap sample and repeat
     
-    7. Comparing the observed cluster statistics against this null hypothesis
+    6. Comparing the observed cluster statistics against this null hypothesis
        distribution to assess significance
 
 Note that the algorithm only generates a bootstrap distribution for the largest cluster observed in a given contrast, and uses compares all of the clusters in the contrast against this distribution. This has the result of of biasing the algorithm against effects which are smaller than the largest observed cluster.
 
-The cluster mass algorithm is implemented in the file clusterMass.R, with individual functions corresponding to steps (1)-(6), (though steps (4) and (5) are collapsed into a single function). For practical purposes, there is also a single function (progressionAnalysis(...)) which executes each piece of the algorithm and returns a summary of the cluster analyses, the bootstrapped test statistic distributions, and a list of plots. For details on the individual functions contained in clusterMass.R, see [this page](https://github.com/ssloggett/cumulative_progression/wiki/clusterMass.R). For a theoretical understanding of the cluster mass permutation test and its statistical properties, see Maris and Oostenvelt (2007). The remainder of this section is devoted to a walkthrough of the wrapper-function which executes the cluster mass algorithm.
+The cluster mass algorithm is implemented in the file clusterMass.R, with individual functions corresponding to steps (1)-(5). For practical purposes, there is also a single function (progressionAnalysis(...)) which executes each piece of the algorithm and returns a summary of the cluster analyses, the bootstrapped test statistic distributions, and a list of plots. For details on the individual functions contained in clusterMass.R, see [this page](https://github.com/ssloggett/cumulative_progression/wiki/clusterMass.R). For a theoretical understanding of the cluster mass permutation test and its statistical properties, see Maris and Oostenvelt (2007). The remainder of this section is devoted to a walkthrough of the wrapper-function which executes the cluster mass algorithm.
 
 ### progressionAnalysis(...)
 This is a wrapper function which executes all of the component pieces of the cluster mass permutation test for cumulative progression data.
