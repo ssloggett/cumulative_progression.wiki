@@ -101,12 +101,12 @@ Furthermore, assume that the cumulative progression data has been factor-coded, 
     --------------------------------------------
        1     1     1   630     33  +gram  +match
        1     1     1   330     20  +gram  +match
-       1     2     2   240     11  +gram  +match
-       1     2     2   560     23  +gram  +match
-       1     3     3   400     18  +gram  +match
-       1     3     3   310     14  +gram  +match
-       1     4     4   250     13  +gram  +match
-       1     4     4   210     12  +gram  +match
+       1     2     2   240     11  +gram  -match
+       1     2     2   560     23  +gram  -match
+       1     3     3   400     18  -gram  +match
+       1     3     3   310     14  -gram  +match
+       1     4     4   250     13  -gram  -match
+       1     4     4   210     12  -gram  -match
 
 We might define contrasts, and test the main effects as follows:
 
