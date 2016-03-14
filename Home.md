@@ -74,7 +74,7 @@ This is a wrapper function which executes all of the component pieces of the clu
     B:           The number of derived test statistics to be bootstrap sampled for each
                  contrast (defaults to 1000 samples)
 
-Contrast coding is an issue dealt with below in the _Defining Contrasts_ section, but some of the remaining arguments bear further explanation. The arguments _condCol_ and _group_ both reference column labels in the cumulative progression data frame. The _condCol_ argument should indicate the column corresponding to the condition labels used in your initial set of contrasts. Likewise, the _group_ argument should indicate which column contains the grouping factor over which you wish to collapse the data (usually, subjects or items).
+Contrast coding is an issue dealt with below in the _Running an Analysis_ section, but some of the remaining arguments bear further explanation. The arguments _condCol_ and _group_ both reference column labels in the cumulative progression data frame. The _condCol_ argument should indicate the column corresponding to the condition labels used in your initial set of contrasts. Likewise, the _group_ argument should indicate which column contains the grouping factor over which you wish to collapse the data (usually, subjects or items).
 
 The _makePlots_ argument only controls whether or not plots are printed for each contrast--the output of this function will always include a list with one plot per contrast.
 
@@ -85,7 +85,7 @@ Finally, the _B_ argument controls how many bootstrap samples are generated for 
 #### Output:
 This function returns a list with three elements: (1) a summary of the observed clusters, their associated derived test statistics, and the p-value as determined by a comparison with the bootstrap distribution of derived test statistics for the largest cluster in the contrast; (2) a data frame containing the bootstrap sampled distributions for each contrast; (3) a list containing the plots associated with each contrast. In these plots, the greyed portion represents the largest observed cluster, **but does not indicate significance**.
 
-### Defining Contrasts
+### Running an Analysis
 The primary work on the user-end of this algorithm lies in defining the list of pairwise contrasts fed to the progressionAnalysis function. For a concrete implementation of this kind of analysis, see the [sample analysis provided here](https://github.com/ssloggett/cumulative_progression/blob/master/cProgAnalysis.R). Contrasts should be a list of named pair-wise comparisons, and can be recursively defined. This means that the first few contrasts *must* refer to labels which already exist in a single column within the cumulative progression data frame, but subsequent, higher-order contrasts may refer to previously defined contrasts. 
 
 To provide a concrete example, assume we're interested in the analyzing the cumulative progression data for a 2x2 experimental design and want to assess both main effects and the contrast. A sample design is given in the full cross below:
