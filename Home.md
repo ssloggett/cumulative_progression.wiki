@@ -1,6 +1,6 @@
 # Analyzing Cumulative Progression Data
 
-The goal of this project is to design a general analysis stream for cumulative progression eye-movement data, adapting the cluster-mass permutation test proposed for ERP analysis by Maris and Oostenvelt (2007). At present, an implementation the cluster mass algorithm in R is available for download, along with a sample analysis script and data set demonstrating how to use the algorithm. Future work on the project will aim to generalize the script, improve runtime, and provide information about generating cumulative progression data from DA1 files. Questions or comments are very welcome, and should be directed to sslogget@linguist.umass.edu
+The goal of this project is to design a general analysis stream for cumulative progression eye-movement data, adapting the cluster-mass permutation test proposed by Maris and Oostenvelt (2007) for analyzing ERP data. At present, an implementation the cluster mass algorithm in R is available for download, along with a sample analysis script and data set demonstrating how to use the algorithm. Future work on the project will aim to generalize this script, improve runtime, and provide information about generating cumulative progression data from a set of DA1 files. Questions or comments are very welcome, and should be directed to sslogget@linguist.umass.edu
 
 ## Cumulative Progression Data
 Cumulative progression is defined as the maximum number of characters to the right of some critical region a reader has fixated as a function of time. The measure is calculated by, for each trial:  
@@ -10,18 +10,18 @@ Cumulative progression is defined as the maximum number of characters to the rig
     3. At 10ms increments, find the position of the current fixation (currentFix)
     4. If currentFix-firstFix > cProg: cProg = currentFix-firstFix
   
-As a consequence of this implementation, cumulative progression will always index the _maxiumum rightward distance_ traveled from the critical region. The end result is a fairly smooth progression curve as a reader incrementally travels rightwards in the sentence, as in the sample plot below. 
+As a consequence of this implementation, cumulative progression will always index the _maxiumum rightward distance_ traveled from the critical region in 10ms increments. The end result is a fairly smooth progression curve as a reader incrementally travels rightwards through the sentence, as in the sample plot below. 
 
 ![](https://github.com/ssloggett/cumulative_progression/blob/master/cProg_rawGraph.png)
 
-However, these individuated cumulative progression plots can be difficult to interpret, and it is often easier to reason in terms of pairwise differences between conditions, where deviation from zero represents facilitated/inhibited progress through the sentence in one condition relative to another. For example, the figure below represents the difference between the _matrix subject_ conditions in the graph above, indicating that, for ungrammatical sentences, a "+match" matrix subject facilitates progress relative to a "-match" matrix subject.
+This plot depicts cumulative progression past a reflexive pronoun in a 2(_grammatical_)x2(_matrix subject_) experimental design, with each line representing a single condition. These individuated cumulative progression plots can be difficult to interpret, and it is often easier to reason in terms of pairwise differences between conditions, where deviation from zero represents facilitated/inhibited progress through the sentence in one condition relative to another. For example, the figure below represents the difference between the _matrix subject_ conditions in the graph above, indicating that, for ungrammatical sentences, a "+match" matrix subject facilitates progress past a reflexive relative to a "-match" matrix subject.
 
 ![](https://github.com/ssloggett/cumulative_progression/blob/master/cProg_differenceGraph.png)
 
-The analysis stream developed in this project makes extensive use of this kind of difference logic, essentially testing for deviation from zero for any pairwise contrast of interest.
+The analysis stream developed in this project makes extensive use of this kind of difference logic, essentially testing for deviation from zero for any pairwise contrast of interest--including differences of differences (i.e. interactions).
 
 ## The Cluster Mass Permutation Test
-To test for significant differences between conditions in cumulative progression data, we implemented the cluster mass permutation test (Maris & Oostenvelt 2007) in R. The algorithm proceeds by, for each contrast (pairwise comparison) of interest:
+To test for significant differences between conditions in cumulative progression data, the cluster mass permutation test (Maris & Oostenvelt 2007) was implemented in R. This algorithm proceeds by, for each contrast (pairwise comparison) of interest:
 
     1. Averaging the data by some grouping factor (e.g. subjects or items), time point,
        and condition
@@ -30,8 +30,8 @@ To test for significant differences between conditions in cumulative progression
     
     3. Identifying contiguous t-values which pass an alpha-threshold as a "cluster"
     
-    4. Deriving a new test statistic for the cluster by taking the sum of the t-values
-       in the cluster, and identifying the largest cluster (largest derived test 
+    4. Deriving a new test statistic for each cluster by taking the sum of the t-values
+       in that cluster, and then identifying the largest cluster (largest derived test 
        statistic) for the contrast.
     
     5. Bootstrap sampling a distribution of derived test statistics under the null
@@ -44,12 +44,13 @@ To test for significant differences between conditions in cumulative progression
     6. Comparing the observed cluster statistics against this null hypothesis
        distribution to assess significance
 
-Note that the algorithm only generates a bootstrap distribution for the largest cluster observed in a given contrast, and uses compares all of the clusters in the contrast against this distribution. This has the result of of biasing the algorithm against effects which are smaller than the largest observed cluster.
+Note that the algorithm only generates a bootstrap distribution for the largest derived test statistic (largest cluster) observed in a given contrast, and compares every cluster in the contrast against this distribution. This has the result of biasing the algorithm against effects which are smaller than the largest observed cluster.
 
-The cluster mass algorithm is implemented in the file clusterMass.R, with individual functions corresponding to steps (1)-(5). For practical purposes, there is also a single function (progressionAnalysis(...)) which executes each piece of the algorithm and returns a summary of the cluster analyses, the bootstrapped test statistic distributions, and a list of plots. For details on the individual functions contained in clusterMass.R, see [this page](https://github.com/ssloggett/cumulative_progression/wiki/clusterMass.R). For a theoretical understanding of the cluster mass permutation test and its statistical properties, see Maris and Oostenvelt (2007). The remainder of this section is devoted to a walkthrough of the wrapper-function which executes the cluster mass algorithm.
+The cluster mass algorithm is implemented in the file clusterMass.R, with individual functions corresponding to each of steps (1)-(5). For practical purposes, there is also a single function (progressionAnalysis(...)) which executes each piece of the algorithm and returns a summary of the cluster analyses, the bootstrapped test statistic distributions, and a list of plots. For details on the individual functions contained in clusterMass.R, see [this page](https://github.com/ssloggett/cumulative_progression/wiki/clusterMass.R). For a theoretical understanding of the cluster mass permutation test and its statistical properties, see [Maris and Oostenvelt (2007)](http://www.ncbi.nlm.nih.gov/pubmed/17517438). The remainder of this section is devoted to a walkthrough of the wrapper-function which executes the cluster mass algorithm.
 
 ### progressionAnalysis(...)
-This is a wrapper function which executes all of the component pieces of the cluster mass permutation test for cumulative progression data.
+As an attempt at streamlining the analysis process, the funciton progressionAnalysis acts as a wrapper function which executes all of the component pieces of the cluster mass permutation test for cumulative progression data. The only obligatory arguments are the raw cumulative progression data frame you wish to analyze, and a list of contrasts you are interested in testing. However, there are several other arguments which may be modified depending on the names of the columns in  your data, the grouping factor you wish to apply, and the size/type of effect you expect to observe. Below is a list of these arguments, and their default values.
+
 #### Arguments:
     raw.data:    A cumulative progression data frame to be analyzed
     
@@ -78,7 +79,7 @@ The _makePlots_ argument only controls whether or not plots are printed for each
 
 The three arguments most likely to affect the outcome of your analysis are _cutoff_, _minCluster_, and _B_. The _cutoff_ argument sets the alpha-level used to identify clusters in step (3) of the algorithm. In general, higher alpha values are going to privilege large-amplitude effects, while lower alpha values will encourage the algorithm to identify low-amplitude effects spread over a larger time window. The default is set to .9, but lower values may be better for identifying smaller effects spread over longer durations. The _minCluster_ argument is an arbitrary limit on what you believe to be an effect of interest. Currently, the algorithm defaults to only considering effects which last at least 50ms, but in principle you might be interested in high-amplitude, punctuated effects, in which case it would be appropriate to reduce the _minCluster_ value and increase the _cutoff_ value. 
 
-Finally, the _B_ argument controls how many bootstrap samples are generated for each derived test statistic distribution (step 6, above). The default is set to 1000 samples which, at least so far, has fairly consistently produced the same results for multiple ways of defining an interaction (see cProgAnalysis.R for an example of this). Lower values of _B_ will improve run time, but will also inflate our p-values, as randomly sampled outlying derived test-statistics will artificially influence the estimation significance. Currently, the algorithm runs at approximately half an hour for 2500 bootstrap samples computed for 10 contrasts of interest. Adding samples seems to increase run time linearly, as 5000 bootstrap samples with the same contrasts took approximately 1 hour. 
+Finally, the _B_ argument controls how many bootstrap samples are generated for each derived test statistic distribution (step 6, above). The default is set to 1000 samples which, at least so far, has fairly consistently produced the same results for multiple ways of defining an interaction (see cProgAnalysis.R for an example of this). Lower values of _B_ will improve run time, but will also inflate your p-values, as randomly sampled outlying derived test-statistics will artificially influence the estimation of significance. Currently, the algorithm runs at approximately half an hour for 2500 bootstrap samples computed for 10 contrasts of interest. Adding samples seems to increase run time linearly, as 5000 bootstrap samples with the same contrasts took approximately 1 hour. 
 
 #### Output:
 This function returns a list with three elements: (1) a summary of the observed clusters, their associated derived test statistics, and the p-value as determined by a comparison with the bootstrap distribution of derived test statistics for the largest cluster in the contrast; (2) a data frame containing the bootstrap sampled distributions for each contrast; (3) a list containing the plots associated with each contrast. In these plots, the greyed portion represents the largest observed cluster, **but does not indicate significance**.
@@ -86,14 +87,14 @@ This function returns a list with three elements: (1) a summary of the observed 
 ### Running an Analysis
 The primary work on the user-end of this algorithm lies in defining the list of pairwise contrasts fed to the progressionAnalysis function. For a concrete implementation of this kind of analysis, see the [sample analysis provided here](https://github.com/ssloggett/cumulative_progression/blob/master/cProgAnalysis.R). Contrasts should be a list of named pair-wise comparisons, and can be recursively defined. This means that the first few contrasts *must* refer to labels which already exist in a single column within the cumulative progression data frame, but subsequent, higher-order contrasts may refer to previously defined contrasts. 
 
-To provide a concrete example, assume we're interested in the analyzing the cumulative progression data for a 2x2 experimental design and want to assess both main effects and the contrast. A sample design is given in the full cross below:
+To provide a concrete example, assume we're interested in the analyzing the cumulative progression data for the 2x2 experimental design seen in the graphs above, and want to assess both main effects and the interaction. Examples (1)-(4) below represent a full cross of the two factors _grammaticality_ and _matrix match_:
 
     1. [+Gram, +Match] John said that Steven embarrassed himself.
     2. [+Gram, -Match] Sue said that Steven embarrassed himself.
     3. [-Gram, +Match] John said that Mary embarrassed himself.
     4. [-Gram, -Match] Sue said that Mary embarrassed himself.
 
-Furthermore, assume that the cumulative progression data has been factor-coded, such that the data structure looks like the following:
+Furthermore, assume that the cumulative progression data has been factor-coded, such that the data structure looks similar to the following:
 
     subj  item  cond  time  value   gram   match
     --------------------------------------------
@@ -106,7 +107,7 @@ Furthermore, assume that the cumulative progression data has been factor-coded, 
        1     4     4   250     13  -gram  -match
        1     4     4   210     12  -gram  -match
 
-We might define contrasts, and test the main effects as follows:
+To test for main effects of _grammaticality_ and _matrix match_, we might define contrasts as seen below, making sure to indicate the appropriate condition column in the condCol argument of the progresionAnalysis function:
 
     gram.contrast = list('Grammaticality' = c('+gram', '-gram'))
     match.contrast = list('Matrix Match' = c('+match', '-match')
@@ -114,7 +115,7 @@ We might define contrasts, and test the main effects as follows:
     subj.gram = progressionAnalysis(data, gram.contrast, condCol = 'gram')
     subj.match = progressionAnalysis(data, match.contrast, condCol = 'match')
 
-In these contrasts, we test for effects by subtracting the second element of the contrast from the first. Thus, we get an effect of grammaticality which represents _grammatical_-_ungrammatical_ (facilitation for grammatical sentences), and a main effect of match represented as _match_-_mismatch_ (facilitation for match sentences). Note that these contrasts must be separately defined and tested, as the necessary condition labels (+/-gram; +/-match, respectively) are found in different columns in the data. Moreover, the associated column names must be specified in the _condCol_ argument of the progressionAnalysis function. We can then test for an interaction using the contrast coding below:
+In these contrasts, we test for effects by subtracting the second element of the contrast from the first. Thus, we get an effect of _grammaticality_ which represents _grammatical_-_ungrammatical_ (facilitation for grammatical sentences), and a main effect of _matrix match_ represented as _match_-_mismatch_ (facilitation for match sentences). Note that these contrasts must be separately defined and tested, as the necessary condition labels (+/-gram; +/-match, respectively) are found in different columns in the data. Moreover, the associated column names must be specified in the _condCol_ argument of the progressionAnalysis function. We can then test for an interaction using the contrast coding below:
 
     interaction.contrasts = list('+gram' = c(1,2),
                                  '-gram' = c(3,4),
